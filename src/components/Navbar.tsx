@@ -6,6 +6,10 @@ import coffeeLogoImage from "@/assets/coffee-logo.png";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navItems = [
     { name: "Produk", href: "#products" },
     { name: "Tentang", href: "#about" },
@@ -17,7 +21,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Brand Logo */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 cursor-pointer" onClick={scrollToTop}>
             <img
               src={coffeeLogoImage}
               alt="hi_coffee_97km Logo"

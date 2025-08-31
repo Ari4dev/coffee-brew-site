@@ -7,6 +7,7 @@ export interface OrderMessageParams {
   variant?: string;
   quantity?: number;
   note?: string;
+  price?: string;
 }
 
 export interface WhatsAppLinkParams {
@@ -32,17 +33,17 @@ export const buildOrderMessage = ({
   productName,
   variant = "",
   quantity = 1,
-  note = "-"
+  note = "-",
+  price
 }: OrderMessageParams): string => {
   const message = [
     "Halo hi_coffee_97km, saya ingin pesan:",
     "",
     `- Produk: ${productName}`,
     variant ? `- Varian: ${variant}` : null,
+    price ? `- Harga: ${price}` : null,
     `- Qty: ${quantity}`,
-    `Catatan: ${note}`,
-    "",
-    "Sumber: Landing hi_coffee_97km"
+    `Catatan: ${note}`
   ].filter(Boolean).join("\n");
   
   return message;
